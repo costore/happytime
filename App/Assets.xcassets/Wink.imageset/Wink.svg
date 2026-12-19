@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="600" height="600">
+<defs><linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE672"/><stop offset=".58" stop-color="#FFD442"/><stop offset="1" stop-color="#FFBD23"/></linearGradient><linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFAB26"/><stop offset="1" stop-color="#FF851E"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#324469"/><stop offset="1" stop-color="#1B2948"/></linearGradient><linearGradient id="cap" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#786EEA"/><stop offset="1" stop-color="#6155BD"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#65C1FA"/><stop offset="1" stop-color="#C2ECFF"/></linearGradient></defs>
+
+<g transform="rotate(-4 150 150)"><path transform="rotate(0 150 150)" d="M127 61 Q125 51 136 34 L142 24 Q150 12 158 24 L164 34 Q175 51 173 61 L150 80 Z" fill="url(#ray)"/>
+<path transform="rotate(30 150 150)" d="M127 61 Q125 51 136 34 L142 24 Q150 12 158 24 L164 34 Q175 51 173 61 L150 80 Z" fill="url(#ray)"/>
+<path transform="rotate(60 150 150)" d="M127 61 Q125 51 136 34 L142 24 Q150 12 158 24 L164 34 Q175 51 173 61 L150 80 Z" fill="url(#ray)"/>
+<path transform="rotate(90 150 150)" d="M127 61 Q125 51 136 34 L142 24 Q150 12 158 24 L164 34 Q175 51 173 61 L150 80 Z" fill="url(#ray)"/>
+<path transform="rotate(120 150 150)" d="M127 61 Q125 51 136 34 L142 24 Q150 12 158 24 L164 34 Q175 51 173 61 L150 80 Z" fill="url(#ray)"/>
+<path transform="rotate(150 150 150)" d="M127 61 Q125 51 136 34 L142 24 Q150 12 158 24 L164 34 Q175 51 173 61 L150 80 Z" fill="url(#ray)"/>
+<path transform="rotate(180 150 150)" d="M127 61 Q125 51 136 34 L142 24 Q150 12 158 24 L164 34 Q175 51 173 61 L150 80 Z" fill="url(#ray)"/>
+<path transform="rotate(210 150 150)" d="M127 61 Q125 51 136 34 L142 24 Q150 12 158 24 L164 34 Q175 51 173 61 L150 80 Z" fill="url(#ray)"/>
+<path transform="rotate(240 150 150)" d="M127 61 Q125 51 136 34 L142 24 Q150 12 158 24 L164 34 Q175 51 173 61 L150 80 Z" fill="url(#ray)"/>
+<path transform="rotate(270 150 150)" d="M127 61 Q125 51 136 34 L142 24 Q150 12 158 24 L164 34 Q175 51 173 61 L150 80 Z" fill="url(#ray)"/>
+<path transform="rotate(300 150 150)" d="M127 61 Q125 51 136 34 L142 24 Q150 12 158 24 L164 34 Q175 51 173 61 L150 80 Z" fill="url(#ray)"/>
+<path transform="rotate(330 150 150)" d="M127 61 Q125 51 136 34 L142 24 Q150 12 158 24 L164 34 Q175 51 173 61 L150 80 Z" fill="url(#ray)"/><circle cx="150" cy="153" r="101" fill="#FF982C"/><circle cx="150" cy="149" r="100" fill="url(#body)"/><path d="M79 100 A87 87 0 0 1 138 63" stroke="#FFF2A6" stroke-width="8" opacity=".92" fill="none" stroke-linecap="round"/><circle cx="70" cy="116" r="4" fill="#FFF2A6"/><g fill="#FF8866" opacity=".95"><ellipse cx="86" cy="174" rx="14" ry="9"/><ellipse cx="214" cy="174" rx="14" ry="9"/></g><g stroke="#382F37" stroke-linecap="round" fill="none"><ellipse cx="109" cy="143" rx="7" ry="13" fill="#382F37"/><path d="M176 150 Q189 134 204 148" stroke-width="8"/><path d="M130 175 Q150 201 171 175" stroke-width="8"/></g><circle cx="107" cy="138" r="2" fill="white"/></g>
+</svg>

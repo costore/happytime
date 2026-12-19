@@ -1,0 +1,11 @@
+.build/
+.cache/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+*.xcresult
+*.ipa
+*.mobileprovision
+Local.xcconfig

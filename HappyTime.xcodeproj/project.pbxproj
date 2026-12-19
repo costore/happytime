@@ -1,0 +1,1109 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+
+	};
+	objectVersion = 60;
+	objects = {
+		000000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000004,
+				000000000000000000000011,
+				000000000000000000000014,
+				00000000000000000000001B,
+				000000000000000000000033,
+				000000000000000000000048,
+				000000000000000000000079,
+				000000000000000000000003,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000000D,
+				000000000000000000000024,
+				000000000000000000000038,
+				000000000000000000000044,
+				000000000000000000000075,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		000000000000000000000004 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000005,
+				000000000000000000000009,
+				00000000000000000000000A,
+				00000000000000000000000B,
+				00000000000000000000000C,
+				000000000000000000000043,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		000000000000000000000005 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Project.xcconfig;
+			sourceTree = "<group>";
+		};
+		000000000000000000000006 = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000005;
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SWIFT_VERSION = 5.0;
+				MARKETING_VERSION = 1.0;
+				CURRENT_PROJECT_VERSION = 1;
+				TARGETED_DEVICE_FAMILY = 1;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_COMPILATION_MODE = incremental;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+			};
+			name = Debug;
+		};
+		000000000000000000000007 = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000005;
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SWIFT_VERSION = 5.0;
+				MARKETING_VERSION = 1.0;
+				CURRENT_PROJECT_VERSION = 1;
+				TARGETED_DEVICE_FAMILY = 1;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_TESTABILITY = NO;
+				ONLY_ACTIVE_ARCH = NO;
+			};
+			name = Release;
+		};
+		000000000000000000000008 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000006,
+				000000000000000000000007,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000009 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = Family.entitlements;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000A = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = TimeMonitor.plist;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000B = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = TimeShield.plist;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000C = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = TimeAction.plist;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000D = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = TimeMonitor.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		00000000000000000000000E = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).TimeMonitor";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Config/Family.entitlements;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				SKIP_INSTALL = YES;
+				INFOPLIST_FILE = Config/TimeMonitor.plist;
+			};
+			name = Debug;
+		};
+		00000000000000000000000F = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).TimeMonitor";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Config/Family.entitlements;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				SKIP_INSTALL = YES;
+				INFOPLIST_FILE = Config/TimeMonitor.plist;
+			};
+			name = Release;
+		};
+		000000000000000000000010 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000000E,
+				00000000000000000000000F,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000011 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000012,
+				000000000000000000000028,
+				00000000000000000000003C,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		000000000000000000000012 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ActivityMonitor.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000013 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000012;
+		};
+		000000000000000000000014 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000015,
+				000000000000000000000017,
+				000000000000000000000019,
+				00000000000000000000004C,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		000000000000000000000015 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PlaySession.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000016 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000015;
+		};
+		000000000000000000000017 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AccessRule.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000018 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000017;
+		};
+		000000000000000000000019 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SessionStore.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000001A = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000019;
+		};
+		00000000000000000000001B = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000001C,
+				00000000000000000000001E,
+				00000000000000000000002A,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		00000000000000000000001C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Protection.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000001D = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000001C;
+		};
+		00000000000000000000001E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppGroup.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000001F = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000001E;
+		};
+		000000000000000000000020 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000013,
+				000000000000000000000016,
+				000000000000000000000018,
+				00000000000000000000001A,
+				00000000000000000000001D,
+				00000000000000000000001F,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000021 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000022 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000023 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000010;
+			buildPhases = (
+				000000000000000000000020,
+				000000000000000000000021,
+				000000000000000000000022,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = TimeMonitor;
+			productName = TimeMonitor;
+			productReference = 00000000000000000000000D;
+			productType = "com.apple.product-type.app-extension";
+		};
+		000000000000000000000024 = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = TimeShield.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		000000000000000000000025 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).TimeShield";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Config/Family.entitlements;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				SKIP_INSTALL = YES;
+				INFOPLIST_FILE = Config/TimeShield.plist;
+			};
+			name = Debug;
+		};
+		000000000000000000000026 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).TimeShield";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Config/Family.entitlements;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				SKIP_INSTALL = YES;
+				INFOPLIST_FILE = Config/TimeShield.plist;
+			};
+			name = Release;
+		};
+		000000000000000000000027 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000025,
+				000000000000000000000026,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000028 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ShieldAppearance.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000029 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000028;
+		};
+		00000000000000000000002A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Copy.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000002B = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000002A;
+		};
+		00000000000000000000002C = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000001C;
+		};
+		00000000000000000000002D = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000019;
+		};
+		00000000000000000000002E = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000001E;
+		};
+		00000000000000000000002F = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000017;
+		};
+		000000000000000000000030 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000015;
+		};
+		000000000000000000000031 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000029,
+				00000000000000000000002B,
+				00000000000000000000002C,
+				00000000000000000000002D,
+				00000000000000000000002E,
+				00000000000000000000002F,
+				000000000000000000000030,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000032 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000033 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000034,
+			);
+			path = Art;
+			sourceTree = "<group>";
+		};
+		000000000000000000000034 = {
+			isa = PBXFileReference;
+			lastKnownFileType = image.png;
+			path = Sleepy.png;
+			sourceTree = "<group>";
+		};
+		000000000000000000000035 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000034;
+		};
+		000000000000000000000036 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000035,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000037 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000027;
+			buildPhases = (
+				000000000000000000000031,
+				000000000000000000000032,
+				000000000000000000000036,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = TimeShield;
+			productName = TimeShield;
+			productReference = 000000000000000000000024;
+			productType = "com.apple.product-type.app-extension";
+		};
+		000000000000000000000038 = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = TimeAction.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		000000000000000000000039 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).TimeAction";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Config/Family.entitlements;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				SKIP_INSTALL = YES;
+				INFOPLIST_FILE = Config/TimeAction.plist;
+			};
+			name = Debug;
+		};
+		00000000000000000000003A = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).TimeAction";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Config/Family.entitlements;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				SKIP_INSTALL = YES;
+				INFOPLIST_FILE = Config/TimeAction.plist;
+			};
+			name = Release;
+		};
+		00000000000000000000003B = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000039,
+				00000000000000000000003A,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		00000000000000000000003C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ShieldAction.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000003D = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000003C;
+		};
+		00000000000000000000003E = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000001E;
+		};
+		00000000000000000000003F = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000003D,
+				00000000000000000000003E,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000040 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000041 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000042 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00000000000000000000003B;
+			buildPhases = (
+				00000000000000000000003F,
+				000000000000000000000040,
+				000000000000000000000041,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = TimeAction;
+			productName = TimeAction;
+			productReference = 000000000000000000000038;
+			productType = "com.apple.product-type.app-extension";
+		};
+		000000000000000000000043 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = App.plist;
+			sourceTree = "<group>";
+		};
+		000000000000000000000044 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = HappyTime.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		000000000000000000000045 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Config/Family.entitlements;
+				INFOPLIST_FILE = Config/App.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "\U5FEB\U4E50\U65F6\U5149";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			};
+			name = Debug;
+		};
+		000000000000000000000046 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Config/Family.entitlements;
+				INFOPLIST_FILE = Config/App.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "\U5FEB\U4E50\U65F6\U5149";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			};
+			name = Release;
+		};
+		000000000000000000000047 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000045,
+				000000000000000000000046,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000048 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000049,
+				000000000000000000000053,
+				000000000000000000000055,
+				000000000000000000000057,
+				000000000000000000000059,
+				00000000000000000000005B,
+				00000000000000000000005D,
+				00000000000000000000005F,
+				000000000000000000000061,
+				000000000000000000000065,
+				000000000000000000000067,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		000000000000000000000049 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = HappyTimeApp.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000004A = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000049;
+		};
+		00000000000000000000004B = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000015;
+		};
+		00000000000000000000004C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ParentPIN.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000004D = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000004C;
+		};
+		00000000000000000000004E = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000002A;
+		};
+		00000000000000000000004F = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000019;
+		};
+		000000000000000000000050 = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000001C;
+		};
+		000000000000000000000051 = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000001E;
+		};
+		000000000000000000000052 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000017;
+		};
+		000000000000000000000053 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TimerModel.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000054 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000053;
+		};
+		000000000000000000000055 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PINStore.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000056 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000055;
+		};
+		000000000000000000000057 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Theme.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000058 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000057;
+		};
+		000000000000000000000059 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = HomeScreen.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000005A = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000059;
+		};
+		00000000000000000000005B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ParentView.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000005C = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000005B;
+		};
+		00000000000000000000005D = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PINPad.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000005E = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000005D;
+		};
+		00000000000000000000005F = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = DurationPicker.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000060 = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000005F;
+		};
+		000000000000000000000061 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AccessPicker.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000062 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000061;
+		};
+		000000000000000000000063 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000004A,
+				00000000000000000000004B,
+				00000000000000000000004D,
+				00000000000000000000004E,
+				00000000000000000000004F,
+				000000000000000000000050,
+				000000000000000000000051,
+				000000000000000000000052,
+				000000000000000000000054,
+				000000000000000000000056,
+				000000000000000000000058,
+				00000000000000000000005A,
+				00000000000000000000005C,
+				00000000000000000000005E,
+				000000000000000000000060,
+				000000000000000000000062,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000064 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000065 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		000000000000000000000066 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000065;
+		};
+		000000000000000000000067 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xml;
+			path = PrivacyInfo.xcprivacy;
+			sourceTree = "<group>";
+		};
+		000000000000000000000068 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000067;
+		};
+		000000000000000000000069 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000066,
+				000000000000000000000068,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000006A = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000000D;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		00000000000000000000006B = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000024;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		00000000000000000000006C = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000038;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		00000000000000000000006D = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000006A,
+				00000000000000000000006B,
+				00000000000000000000006C,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			name = "Embed App Extensions";
+		};
+		00000000000000000000006E = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000023;
+			remoteInfo = TimeMonitor;
+		};
+		00000000000000000000006F = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000000023;
+			targetProxy = 00000000000000000000006E;
+		};
+		000000000000000000000070 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000037;
+			remoteInfo = TimeShield;
+		};
+		000000000000000000000071 = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000000037;
+			targetProxy = 000000000000000000000070;
+		};
+		000000000000000000000072 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000042;
+			remoteInfo = TimeAction;
+		};
+		000000000000000000000073 = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000000042;
+			targetProxy = 000000000000000000000072;
+		};
+		000000000000000000000074 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000047;
+			buildPhases = (
+				000000000000000000000063,
+				000000000000000000000064,
+				000000000000000000000069,
+				00000000000000000000006D,
+			);
+			buildRules = ();
+			dependencies = (
+				00000000000000000000006F,
+				000000000000000000000071,
+				000000000000000000000073,
+			);
+			name = HappyTime;
+			productName = HappyTime;
+			productReference = 000000000000000000000044;
+			productType = "com.apple.product-type.application";
+		};
+		000000000000000000000075 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = HappyTimeUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		000000000000000000000076 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).HappyTimeUITests";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				TEST_TARGET_NAME = HappyTime;
+			};
+			name = Debug;
+		};
+		000000000000000000000077 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).HappyTimeUITests";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				TEST_TARGET_NAME = HappyTime;
+			};
+			name = Release;
+		};
+		000000000000000000000078 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000076,
+				000000000000000000000077,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000079 = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000007A,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		00000000000000000000007A = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000007B,
+				00000000000000000000007D,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		00000000000000000000007B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = HappyTimeUITests.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000007C = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000007B;
+		};
+		00000000000000000000007D = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ExtensionTests.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000007E = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000007D;
+		};
+		00000000000000000000007F = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000028;
+		};
+		000000000000000000000080 = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000003C;
+		};
+		000000000000000000000081 = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000001C;
+		};
+		000000000000000000000082 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000015;
+		};
+		000000000000000000000083 = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000002A;
+		};
+		000000000000000000000084 = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000001E;
+		};
+		000000000000000000000085 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000019;
+		};
+		000000000000000000000086 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000017;
+		};
+		000000000000000000000087 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000007C,
+				00000000000000000000007E,
+				00000000000000000000007F,
+				000000000000000000000080,
+				000000000000000000000081,
+				000000000000000000000082,
+				000000000000000000000083,
+				000000000000000000000084,
+				000000000000000000000085,
+				000000000000000000000086,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000088 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000089 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000034;
+		};
+		00000000000000000000008A = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000089,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000008B = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000074;
+			remoteInfo = HappyTime;
+		};
+		00000000000000000000008C = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000000074;
+			targetProxy = 00000000000000000000008B;
+		};
+		00000000000000000000008D = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000078;
+			buildPhases = (
+				000000000000000000000087,
+				000000000000000000000088,
+				00000000000000000000008A,
+			);
+			buildRules = ();
+			dependencies = (
+				00000000000000000000008C,
+			);
+			name = HappyTimeUITests;
+			productName = HappyTimeUITests;
+			productReference = 000000000000000000000075;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		000000000000000000000001 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					00000000000000000000008D = {
+						TestTargetID = 000000000000000000000074;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000000008;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				Base,
+				en,
+			);
+			mainGroup = 000000000000000000000002;
+			productRefGroup = 000000000000000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000074,
+				000000000000000000000023,
+				000000000000000000000037,
+				000000000000000000000042,
+				00000000000000000000008D,
+			);
+		};
+	};
+	rootObject = 000000000000000000000001;
+}
