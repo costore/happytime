@@ -1,4 +1,3 @@
-import DeviceActivity
 import FamilyControls
 import Foundation
 import ManagedSettings
@@ -8,34 +7,6 @@ import ManagedSettings
 enum SampleApp: String, CaseIterable, Codable, Identifiable {
     case wechat, douyin, maps, drawing, piano, books, camera, puzzle, calculator
     var id: Self { self }
-
-    var title: String {
-        switch self {
-        case .wechat: return "微信"
-        case .douyin: return "抖音"
-        case .maps: return "地图"
-        case .drawing: return "画板"
-        case .piano: return "钢琴"
-        case .books: return "阅读"
-        case .camera: return "相机"
-        case .puzzle: return "拼图"
-        case .calculator: return "计算器"
-        }
-    }
-
-    var symbol: String {
-        switch self {
-        case .wechat: return "bubble.left.and.bubble.right.fill"
-        case .douyin: return "music.note"
-        case .maps: return "map.fill"
-        case .drawing: return "paintpalette.fill"
-        case .piano: return "pianokeys"
-        case .books: return "book.fill"
-        case .camera: return "camera.fill"
-        case .puzzle: return "puzzlepiece.fill"
-        case .calculator: return "plus.forwardslash.minus"
-        }
-    }
 }
 #endif
 
@@ -47,6 +18,14 @@ struct TimedApps: Codable, Equatable {
 
     init(scope: LimitScope = .wholeDevice) {
         savedScope = scope
+        removalProtection = AccessRule.defaultPreventRemoval
+    }
+
+    // Apply new defaults only to the draft the parent is reviewing. Restoring
+    // an older timer with no saved preference must leave its policy unchanged.
+    mutating func prepareForConfirmation(onChildDevice: Bool) {
+        // Family Sharing protects this app without blocking deletion of all apps.
+        removalProtection = onChildDevice ? nil : (removalProtection ?? AccessRule.defaultPreventRemoval)
     }
 
     var scope: LimitScope {
@@ -68,10 +47,6 @@ struct TimedApps: Codable, Equatable {
     #endif
 
     var isValid: Bool { AccessRule.valid(apps: appCount, scope: scope) }
-    var summary: String {
-        if scope == .wholeDevice { return "整机计时" }
-        return appCount == 0 ? "请选择应用" : "已选 \(appCount) 个"
-    }
 }
 
 extension SessionRecord where Selection == TimedApps {
@@ -104,42 +79,7 @@ extension AccessRule {
 }
 
 enum Protection {
-    private static let prefix = "happy-time."
     private static let settings = ManagedSettingsStore(named: .init("HappyTime"))
-
-    static func schedule(for session: PlaySession) -> DeviceActivitySchedule {
-        let window = session.monitorWindow
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = .current
-        let fields: Set<Calendar.Component> = [.calendar, .timeZone, .year, .month, .day, .hour, .minute, .second]
-        return DeviceActivitySchedule(
-            intervalStart: calendar.dateComponents(fields, from: window.start),
-            intervalEnd: calendar.dateComponents(fields, from: window.end),
-            repeats: false
-        )
-    }
-
-    static func name(_ session: PlaySession) -> DeviceActivityName {
-        DeviceActivityName(prefix + session.id.uuidString)
-    }
-
-    static func sessionID(for name: DeviceActivityName) -> UUID? {
-        guard name.rawValue.hasPrefix(prefix) else { return nil }
-        return UUID(uuidString: String(name.rawValue.dropFirst(prefix.count)))
-    }
-
-    static func register(_ session: PlaySession) throws {
-        #if !targetEnvironment(simulator)
-        try DeviceActivityCenter().startMonitoring(name(session), during: schedule(for: session))
-        #endif
-    }
-
-    static func cancel(_ session: PlaySession?) {
-        #if !targetEnvironment(simulator)
-        guard let session else { return }
-        DeviceActivityCenter().stopMonitoring([name(session)])
-        #endif
-    }
 
     static func enforce(_ record: FamilyRecord) {
         #if !targetEnvironment(simulator)

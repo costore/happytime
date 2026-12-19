@@ -1,3 +1,4 @@
-APP_BUNDLE_ID = app.onemoreminute.HappyTime
+// Shared by HappyTime and all three Screen Time extensions.
+APP_BUNDLE_ID = cc.costore.happytime.ios
 APP_GROUP_ID = group.$(APP_BUNDLE_ID)
 #include? "Local.xcconfig"

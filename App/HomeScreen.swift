@@ -3,6 +3,7 @@ import SwiftUI
 
 struct HomeScreen: View {
     @ObservedObject var model: TimerModel
+    @Binding var language: AppLanguage
     @Environment(\.scenePhase) private var phase
     private let ticks = Timer.publish(every: 0.25, on: .main, in: .common).autoconnect()
 
@@ -11,12 +12,13 @@ struct HomeScreen: View {
             let h = geometry.size.height
             let compact = h < 675
             let ready = model.record.session == nil
+            let skyColors = model.locked ? Palette.restingSky : Palette.day
             let sky = min(h * (ready ? (compact ? 0.225 : 0.28) : 0.345), 342)
             let headerHeight: CGFloat = compact ? 48 : 58
 
             ZStack(alignment: .top) {
                 VStack(spacing: 0) {
-                    (model.locked ? Palette.evening[0] : Palette.day[0])
+                    skyColors[0]
                         .frame(height: geometry.safeAreaInsets.top + 1)
                     Color.white
                 }
@@ -29,7 +31,7 @@ struct HomeScreen: View {
                                 .frame(height: sky)
                         }
                         .background {
-                            LinearGradient(colors: model.locked ? Palette.evening : Palette.day,
+                            LinearGradient(colors: skyColors,
                                            startPoint: .top, endPoint: .bottom)
                                 .ignoresSafeArea(edges: .top)
                         }
@@ -75,8 +77,25 @@ struct HomeScreen: View {
         ZStack {
             Text("快乐时光")
                 .font(.system(size: 27, weight: .heavy, design: .rounded))
-                .tracking(1.5)
+                .tracking(language == .chinese ? 1.5 : 0)
+                .lineLimit(1).minimumScaleFactor(0.8)
+                .padding(.horizontal, 66)
                 .accessibilityAddTraits(.isHeader)
+            HStack {
+                Button { language = language.other } label: {
+                    Text(verbatim: language == .chinese ? "EN" : "中文")
+                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                        .frame(width: 40, height: 40)
+                        .background(.white.opacity(0.57), in: Circle())
+                        .frame(width: 46, height: 46)
+                        .contentShape(Circle())
+                }
+                .buttonStyle(ResponsivePress())
+                .accessibilityLabel(language == .chinese ? "Switch to English" : "切换为中文")
+                .accessibilityIdentifier("language")
+                Spacer()
+            }
+            .padding(.horizontal, 19)
             if model.record.session == nil {
                 HStack {
                     Spacer()
@@ -110,7 +129,7 @@ struct HomeScreen: View {
                 .accessibilityIdentifier("timedApps")
                 .padding(.top, 12)
             Spacer(minLength: compact ? 16 : 23)
-            PrimaryButton(title: "开始计时", icon: "play.fill") { model.panel = .start }
+            PrimaryButton(title: localized("开始计时"), icon: "play.fill") { model.panel = .start }
                 .accessibilityIdentifier("start")
         }
         .padding(.horizontal, 24)
@@ -148,7 +167,7 @@ struct HomeScreen: View {
             TimedAppsRow(selection: model.record.selection) { model.panel = .viewApps }
                 .accessibilityIdentifier("viewApps")
                 .padding(.bottom, 16)
-            PrimaryButton(title: "家长管理", icon: "lock.fill") { model.panel = .manage }
+            PrimaryButton(title: localized("家长管理"), icon: "lock.fill") { model.panel = .manage }
                 .accessibilityIdentifier("manage")
         }
         .padding(.horizontal, 24)
@@ -161,6 +180,16 @@ struct HomeScreen: View {
                 .font(.footnote)
                 .multilineTextAlignment(.center)
                 .padding(.top, 12)
+        } else if model.monitoringIssue {
+            VStack(spacing: 4) {
+                Text("系统未能恢复全部计时监控，后台限制可能延迟。")
+                    .foregroundStyle(Palette.red)
+                Button("重新检查") { model.restore() }
+                    .buttonStyle(.bordered)
+            }
+            .font(.footnote)
+            .multilineTextAlignment(.center)
+            .padding(.top, 12)
         }
     }
 
@@ -169,27 +198,28 @@ struct HomeScreen: View {
             Spacer(minLength: 10)
             Image(systemName: "lock.fill")
                 .font(.system(size: 23, weight: .semibold))
-                .foregroundStyle(Color(red: 0.37, green: 0.33, blue: 0.75))
+                .foregroundStyle(Palette.lilac)
                 .frame(width: 52, height: 52)
-                .background(Palette.evening[1], in: Circle())
+                .background(Palette.paleLilac, in: Circle())
                 .accessibilityHidden(true)
             Text(FamilyCopy.title)
                 .font(.system(.title, design: .rounded, weight: .bold))
+                .minimumScaleFactor(0.86)
                 .padding(.top, 18)
                 .accessibilityAddTraits(.isHeader)
             Text(FamilyCopy.message.replacingOccurrences(of: "，", with: "，\n"))
                 .accessibilityLabel(FamilyCopy.message)
                 .font(.system(.body, design: .rounded, weight: .medium))
-                .foregroundStyle(Palette.secondary)
+                .foregroundStyle(Color(uiColor: BrandColors.lockMessage))
                 .lineSpacing(6)
-                .frame(maxWidth: 220)
+                .frame(maxWidth: language == .chinese ? 220 : 310)
                 .padding(.top, 16)
             authorizationNotice
             Spacer(minLength: 36)
             TimedAppsRow(selection: model.record.selection, expired: true) { model.panel = .viewApps }
                 .accessibilityIdentifier("viewApps")
                 .padding(.bottom, 16)
-            PrimaryButton(title: FamilyCopy.summon) { model.panel = .manage }
+            PrimaryButton(title: FamilyCopy.summon, style: .sunny) { model.panel = .manage }
                 .accessibilityIdentifier("summon")
         }
         .multilineTextAlignment(.center)

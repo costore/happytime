@@ -17,10 +17,10 @@ struct PINPad: View {
     private var title: String {
         switch step {
         case .loading: return ""
-        case .new: return changing ? "设置新密码" : "设置家长密码"
-        case .confirm: return "再次输入密码"
-        case .verify: return "输入家长密码"
-        case .unavailable: return "无法读取家长密码"
+        case .new: return changing ? localized("设置新密码") : localized("设置家长密码")
+        case .confirm: return localized("再次输入密码")
+        case .verify: return localized("输入家长密码")
+        case .unavailable: return localized("无法读取家长密码")
         }
     }
 
@@ -40,7 +40,7 @@ struct PINPad: View {
             } else if step == .loading {
                 ProgressView().padding()
             } else {
-                Text(step == .verify ? "请输入独立的 6 位密码" : "请使用 6 位数字，与手机锁屏密码分开")
+                Text(step == .verify ? localized("请输入独立的 6 位密码") : localized("请使用 6 位数字，与手机锁屏密码分开"))
                     .foregroundStyle(Palette.secondary)
                     .font(.subheadline)
                     .padding(.top, 8)
@@ -54,7 +54,7 @@ struct PINPad: View {
                 .padding(.top, 28)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("已输入 \(digits.count) 位")
-                Text(wait > 0 ? "请在 \(wait) 秒后重试" : message)
+                Text(wait > 0 ? localized("请在 \(wait) 秒后重试") : message)
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(Palette.red)
                     .frame(minHeight: 49)
@@ -164,7 +164,7 @@ struct PINPad: View {
                 switch try await PINStore.shared.verify(digits) {
                 case .accepted: break
                 case .incorrect:
-                    message = "密码不对，请再试一次"
+                    message = localized("密码不对，请再试一次")
                     return
                 case .wait(let seconds):
                     wait = seconds
@@ -178,7 +178,7 @@ struct PINPad: View {
         } catch ParentPIN.Failure.mismatch {
             original = ""
             step = .new
-            message = "两次密码不一致，请重新设置"
+            message = localized("两次密码不一致，请重新设置")
         } catch is CancellationError {
             return
         } catch {

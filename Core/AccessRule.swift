@@ -7,10 +7,12 @@ enum LimitScope: String, Codable {
 /// One deadline for the entire session. Protection against deletion is a
 /// separate parent choice and must not block app use before that deadline.
 struct AccessRule: Equatable {
+    static let defaultPreventRemoval = true
     private let shields: LimitScope?
     let denyAppRemoval: Bool
 
-    init(scope: LimitScope?, session: PlaySession?, at now: Date, preventRemoval: Bool = false) {
+    init(scope: LimitScope?, session: PlaySession?, at now: Date,
+         preventRemoval: Bool = AccessRule.defaultPreventRemoval) {
         guard let session, let scope else {
             shields = nil
             denyAppRemoval = false

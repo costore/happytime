@@ -4,21 +4,21 @@ import UIKit
 
 final class ShieldAppearance: ShieldConfigurationDataSource {
     private var screen: ShieldConfiguration {
-        let ink = UIColor(red: 0.10, green: 0.18, blue: 0.31, alpha: 1)
         let detail: String
         if #available(iOS 26.5, *) {
             detail = FamilyCopy.message
         } else {
-            detail = FamilyCopy.message + "\n请打开「快乐时光」输入家长密码。"
+            detail = FamilyCopy.message + "\n" + localized("请打开「快乐时光」输入家长密码。")
         }
         let icon = Bundle(for: Self.self).path(forResource: "Sleepy", ofType: "png").flatMap(UIImage.init(contentsOfFile:))
         return ShieldConfiguration(
-            backgroundColor: UIColor(red: 0.92, green: 0.93, blue: 1, alpha: 1),
+            backgroundBlurStyle: .extraLight,
+            backgroundColor: BrandColors.shieldBackground,
             icon: icon?.preparingThumbnail(of: CGSize(width: 112, height: 112)) ?? icon,
-            title: .init(text: FamilyCopy.title, color: ink),
-            subtitle: .init(text: detail, color: ink),
-            primaryButtonLabel: .init(text: FamilyCopy.summon, color: .white),
-            primaryButtonBackgroundColor: ink
+            title: .init(text: FamilyCopy.title, color: BrandColors.ink),
+            subtitle: .init(text: detail, color: BrandColors.lockMessage),
+            primaryButtonLabel: .init(text: FamilyCopy.summon, color: BrandColors.ink),
+            primaryButtonBackgroundColor: BrandColors.sun
         )
     }
 

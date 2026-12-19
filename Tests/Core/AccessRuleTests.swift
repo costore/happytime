@@ -51,14 +51,14 @@ final class AccessRuleTests: XCTestCase {
         }
     }
 
-    func testRemovalProtectionNeedsOptInAndLastsThroughExpiryUntilParentEndsSession() throws {
+    func testRemovalProtectionDefaultsOnUntilParentEndsSessionAndAllowsOptOut() throws {
         let session = try XCTUnwrap(PlaySession(minutes: 30, now: start))
         for scope in [LimitScope.wholeDevice, .selected] {
             for seconds in [0.0, 120.0, 1800.0, 7200.0] {
                 let time = start.addingTimeInterval(seconds)
-                XCTAssertFalse(AccessRule(scope: scope, session: session, at: time).denyAppRemoval)
-                XCTAssertTrue(AccessRule(scope: scope, session: session, at: time, preventRemoval: true).denyAppRemoval)
-                let ended = AccessRule(scope: scope, session: nil, at: time, preventRemoval: true)
+                XCTAssertTrue(AccessRule(scope: scope, session: session, at: time).denyAppRemoval)
+                XCTAssertFalse(AccessRule(scope: scope, session: session, at: time, preventRemoval: false).denyAppRemoval)
+                let ended = AccessRule(scope: scope, session: nil, at: time)
                 XCTAssertFalse(ended.denyAppRemoval)
                 XCTAssertFalse(ended.shieldAllCategories)
                 XCTAssertTrue(ended.shieldedApps(pair, among: pair).isEmpty)

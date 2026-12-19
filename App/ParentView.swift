@@ -22,9 +22,9 @@ struct ParentView: View {
     private var heading: String {
         switch stage {
         case .gate: return ""
-        case .change: return "修改家长密码"
-        case .access: return intent == .start ? "计时 \(minutes) 分钟" : "限时范围"
-        case .panel: return intent == .settings ? "家长设置" : "家长管理"
+        case .change: return localized("修改家长密码")
+        case .access: return intent == .start ? localized("计时 \(minutes) 分钟") : localized("限时范围")
+        case .panel: return intent == .settings ? localized("家长设置") : localized("家长管理")
         }
     }
 
@@ -58,7 +58,7 @@ struct ParentView: View {
                             if intent == .settings { settings }
                             else { management }
                         case .access:
-                            AccessPicker(selection: $selection, commitTitle: intent == .start ? "开始计时" : "保存") {
+                            AccessPicker(selection: $selection, commitTitle: intent == .start ? localized("开始计时") : localized("保存")) {
                                 if intent == .start { start() }
                                 else {
                                     perform {
@@ -96,18 +96,18 @@ struct ParentView: View {
             VStack(alignment: .leading, spacing: 14) {
                 TimedAppsRow(selection: selection) { stage = .access }
                     .accessibilityIdentifier("editApps")
-                settingsRow("修改家长密码", icon: "key.fill", value: changed ? "已修改" : "") {
+                settingsRow(localized("修改家长密码"), icon: "key.fill", value: changed ? localized("已修改") : "") {
                     changed = false
                     stage = .change
                 }
                 .accessibilityIdentifier("changePIN")
-                Text("整机计时无需选择应用。切换应用或锁屏时，倒计时仍会继续。调整范围、重新计时或解除限制都需要家长密码。")
+                Text("锁屏或关机都不暂停计时。重启后，首次解锁需要 iPhone 锁屏密码，请勿告诉孩子。调整计时、修改范围或解除限制需要单独的家长密码。")
                     .foregroundStyle(Palette.secondary)
                     .font(.footnote)
                     .lineSpacing(4)
             }
             .padding(.top, 10)
-            PrimaryButton(title: "完成") { model.panel = nil }
+            PrimaryButton(title: localized("完成")) { model.panel = nil }
                 .padding(.top, 14)
         }
         .padding(24)
@@ -130,15 +130,15 @@ struct ParentView: View {
 
     private var management: some View {
         VStack(spacing: 17) {
-            Text(model.locked ? "已到时，可重新计时或解除限制" : "重新计时后，将从所选时长重新倒数")
+            Text(model.locked ? localized("已到时，可重新计时或解除限制") : localized("重新计时后，将从所选时长重新倒数"))
                 .font(.subheadline).foregroundStyle(Palette.secondary)
             DurationGrid(minutes: $minutes, tileHeight: 78) { custom = true }
             TimedAppsRow(selection: selection) { stage = .access }
                 .accessibilityIdentifier("editApps")
-            PrimaryButton(title: "重新计时", icon: "arrow.clockwise", action: start)
+            PrimaryButton(title: localized("重新计时"), icon: "arrow.clockwise", action: start)
                 .accessibilityIdentifier("restart")
             Button { perform { try model.unlock() } } label: {
-                Label(model.locked ? "解除限制" : "结束计时并解除限制", systemImage: "lock.open")
+                Label(model.locked ? localized("解除限制") : localized("结束计时并解除限制"), systemImage: "lock.open")
                     .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 46)
             }
@@ -159,6 +159,6 @@ struct ParentView: View {
     private func perform(_ operation: () throws -> Void) {
         do { try operation() }
         catch let problem as TimerModel.TimerIssue { issue = problem.errorDescription }
-        catch { issue = "无法保存计时设置，请检查共享存储权限和设备剩余空间。" }
+        catch { issue = localized("无法保存计时设置，请检查共享存储权限和设备剩余空间。") }
     }
 }

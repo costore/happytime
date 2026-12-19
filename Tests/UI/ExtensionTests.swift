@@ -1,9 +1,63 @@
 import DeviceActivity
 import ManagedSettings
 import ManagedSettingsUI
+import UIKit
 import XCTest
 
 final class ExtensionTests: XCTestCase {
+    func testBothLanguagesIncludeTheSameKeysAndFormatArguments() throws {
+        func strings(_ language: AppLanguage) throws -> [String: String] {
+            let url = try XCTUnwrap(Bundle(for: ExtensionTests.self).url(
+                forResource: "Localizable", withExtension: "strings",
+                subdirectory: "\(language.rawValue).lproj"
+            ))
+            return try PropertyListDecoder().decode([String: String].self, from: Data(contentsOf: url))
+        }
+
+        let chinese = try strings(.chinese)
+        let english = try strings(.english)
+        XCTAssertFalse(chinese.isEmpty)
+        XCTAssertEqual(Set(chinese.keys), Set(english.keys))
+        for (key, value) in english {
+            XCTAssertFalse(value.isEmpty, key)
+            XCTAssertNil(value.range(of: #"\p{Han}"#, options: .regularExpression), key)
+            let arguments = #/%(?:lld|@)/#
+            XCTAssertEqual(value.matches(of: arguments).map { String($0.output) },
+                           key.matches(of: arguments).map { String($0.output) }, key)
+        }
+    }
+
+    func testDefaultAndSharedLanguageForSystemShieldsAndDeadlines() throws {
+        let defaults = AppLanguage.preferences
+        let saved = defaults.object(forKey: AppLanguage.key)
+        defer { defaults.set(saved, forKey: AppLanguage.key) }
+        defaults.removeObject(forKey: AppLanguage.key)
+        XCTAssertEqual(AppLanguage.current, .chinese)
+        let appearance = ShieldAppearance()
+        let site = WebDomain(domain: "example.com")
+        XCTAssertEqual(appearance.configuration(shielding: site).title?.text, "今日快乐额度已用完。")
+        defaults.set("en", forKey: AppLanguage.key)
+        let app = appearance.configuration(shielding: Application(bundleIdentifier: "com.example.game"))
+        let web = appearance.configuration(shielding: site)
+        for shield in [app, web] {
+            XCTAssertEqual(shield.title?.text, "Time’s up for today!")
+            XCTAssertTrue(shield.subtitle?.text.hasPrefix("Hand back the phone and we’ll put in a good word for tomorrow.") == true)
+            XCTAssertEqual(shield.primaryButtonLabel?.text, "Ask a Parent")
+        }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(secondsFromGMT: 0))
+        let now = Date(timeIntervalSince1970: 23 * 3600)
+        XCTAssertEqual(FamilyCopy.endTime(now, relativeTo: now, calendar: calendar), "Ends at 23:00:00")
+        XCTAssertEqual(FamilyCopy.endTime(now.addingTimeInterval(3601), relativeTo: now, calendar: calendar),
+                       "Ends tomorrow at 00:00:01")
+        XCTAssertEqual(localized("已选 \(2) 个"), "2 selected")
+        XCTAssertEqual(localized("计时 \(30) 分钟"), "30 min timer")
+        XCTAssertEqual(localized("请在 \(60) 秒后重试"), "Try again in 60 s")
+        defaults.set("unknown", forKey: AppLanguage.key)
+        XCTAssertEqual(AppLanguage.current, .chinese)
+        XCTAssertEqual(appearance.configuration(shielding: site).primaryButtonLabel?.text, "【召唤家长】")
+    }
+
     func testAppAndWebShieldsUseTheSameFamilyPrompt() {
         let appearance = ShieldAppearance()
         let app = appearance.configuration(shielding: Application(bundleIdentifier: "com.example.game"))
@@ -13,6 +67,42 @@ final class ExtensionTests: XCTestCase {
             XCTAssertTrue(shield.subtitle?.text.hasPrefix("请自觉上交手机，争取明日宽大处理。") == true)
             XCTAssertEqual(shield.primaryButtonLabel?.text, "【召唤家长】")
             XCTAssertNotNil(shield.icon)
+        }
+    }
+
+    func testShieldStaysBrightAndLegibleInBothAppearances() throws {
+        func luminance(_ color: UIColor?, _ traits: UITraitCollection) throws -> CGFloat {
+            let rgb = try XCTUnwrap(color).resolvedColor(with: traits)
+            var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, alpha: CGFloat = 0
+            XCTAssertTrue(rgb.getRed(&r, green: &g, blue: &b, alpha: &alpha))
+            XCTAssertEqual(alpha, 1, accuracy: 0.001)
+            func linear(_ c: CGFloat) -> CGFloat {
+                c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4)
+            }
+            return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
+        }
+
+        let appearance = ShieldAppearance()
+        let app = appearance.configuration(shielding: Application(bundleIdentifier: "com.example.game"))
+        let web = appearance.configuration(shielding: WebDomain(domain: "example.com"))
+        func contrast(_ a: CGFloat, _ b: CGFloat) -> CGFloat {
+            (max(a, b) + 0.05) / (min(a, b) + 0.05)
+        }
+        for shield in [app, web] {
+            XCTAssertEqual(shield.backgroundBlurStyle, .extraLight)
+            for style in [UIUserInterfaceStyle.light, .dark] {
+                let traits = UITraitCollection(userInterfaceStyle: style)
+                let background = try luminance(shield.backgroundColor, traits)
+                let button = try luminance(shield.primaryButtonBackgroundColor, traits)
+                XCTAssertGreaterThan(background, 0.92)
+                XCTAssertGreaterThan(button, 0.55)
+                for label in [shield.title, shield.subtitle] {
+                    let text = try luminance(label?.color, traits)
+                    XCTAssertGreaterThanOrEqual(contrast(background, text), 4.5)
+                }
+                let label = try luminance(shield.primaryButtonLabel?.color, traits)
+                XCTAssertGreaterThanOrEqual(contrast(button, label), 4.5)
+            }
         }
     }
 
@@ -51,11 +141,11 @@ final class ExtensionTests: XCTestCase {
         let store = try FamilyStore(directory: AppGroup.directory())
         let now = Date()
         let session = try XCTUnwrap(PlaySession(minutes: 30, now: now))
-        var selection = TimedApps()
+        let selection = TimedApps()
         XCTAssertEqual(selection.scope, .wholeDevice)
         XCTAssertTrue(selection.isValid)
         XCTAssertEqual(selection.appCount, 0)
-        selection.preventRemoval = true
+        XCTAssertTrue(selection.preventRemoval)
         try store.update { $0 = FamilyRecord(session: session, selection: selection) }
         defer { _ = try? store.update { $0 = FamilyRecord() } }
 
@@ -73,13 +163,37 @@ final class ExtensionTests: XCTestCase {
         XCTAssertEqual(unlocked.selection?.preventRemoval, true)
     }
 
+    func testRemovalProtectionDefaultsOnForBothScopesAndRemembersOptOut() throws {
+        for scope in [LimitScope.wholeDevice, .selected] {
+            var selection = TimedApps(scope: scope)
+            XCTAssertTrue(selection.preventRemoval)
+            selection.preventRemoval = false
+            let data = try JSONEncoder().encode(selection)
+            var saved = try JSONDecoder().decode(TimedApps.self, from: data)
+            saved.prepareForConfirmation(onChildDevice: false)
+            XCTAssertFalse(saved.preventRemoval)
+            saved.preventRemoval = true
+            saved.prepareForConfirmation(onChildDevice: true)
+            XCTAssertFalse(saved.preventRemoval)
+        }
+    }
+
     func testPreviousSampleSelectionCanBeReadAfterUpgrade() throws {
         let saved = Data(#"{"selection":{"samples":["drawing","books"]}}"#.utf8)
-        let old = try JSONDecoder().decode(FamilyRecord.self, from: saved)
+        var old = try JSONDecoder().decode(FamilyRecord.self, from: saved)
+        let now = Date()
+        old.session = try XCTUnwrap(PlaySession(minutes: 5, now: now))
         XCTAssertEqual(old.selection?.samples, [.drawing, .books])
         XCTAssertEqual(old.selection?.scope, .selected)
         XCTAssertEqual(old.selection?.preventRemoval, false)
-        XCTAssertTrue(old.shieldedApps(at: .now).isEmpty)
+        XCTAssertTrue(old.shieldedApps(at: now).isEmpty)
+        XCTAssertNil(old.rule(at: now).removalSetting)
+        var draft = try XCTUnwrap(old.selection)
+        draft.prepareForConfirmation(onChildDevice: false)
+        XCTAssertTrue(draft.preventRemoval)
+        XCTAssertNil(old.rule(at: now).removalSetting)
+        old.selection = draft
+        XCTAssertEqual(old.rule(at: now).removalSetting, true)
     }
     #endif
 
@@ -98,7 +212,7 @@ final class ExtensionTests: XCTestCase {
         XCTAssertEqual(ended.siteCategories, .all(except: []))
         XCTAssertNil(ended.applicationSetting(["微信", "抖音"]))
 
-        let apps = AccessRule(scope: .selected, session: session, at: session.deadline)
+        let apps = AccessRule(scope: .selected, session: session, at: session.deadline, preventRemoval: false)
         XCTAssertNil(apps.removalSetting)
         XCTAssertNil(apps.appCategories)
         XCTAssertNil(apps.siteCategories)

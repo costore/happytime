@@ -13,6 +13,7 @@ final class TimerModel: ObservableObject {
     @Published private(set) var record = FamilyRecord()
     @Published private(set) var remaining = 0
     @Published private(set) var storageError = false
+    @Published private(set) var monitoringIssue = false
     @Published var minutes = 30
     @Published var panel: Panel?
 
@@ -44,11 +45,16 @@ final class TimerModel: ObservableObject {
             remaining = state.session?.remaining(at: now) ?? 0
             if let session = state.session { minutes = session.minutes }
             storageError = false
+            restoreMonitoring()
             if locked && panel == .viewApps { panel = nil }
             if AppGroup.takeRequest(), state.session != nil { panel = .manage }
         } catch {
             storageError = true
         }
+    }
+
+    private func restoreMonitoring() {
+        monitoringIssue = Self.approved && !Protection.repair(record.session, at: .now)
     }
 
     func tick() {
@@ -73,6 +79,7 @@ final class TimerModel: ObservableObject {
             throw error
         }
         Protection.cancel(previous)
+        monitoringIssue = false
         self.minutes = minutes
         remaining = next.remaining(at: .now)
         panel = nil
@@ -81,12 +88,14 @@ final class TimerModel: ObservableObject {
     func saveSelection(_ selection: TimedApps) throws {
         guard Self.canStart(with: selection) else { throw TimerIssue.configuration }
         record = try store.update({ $0.selection = selection }, apply: Protection.enforce)
+        restoreMonitoring()
     }
 
     func unlock() throws {
         let previous = record.session
         record = try store.update({ $0.session = nil }, apply: Protection.enforce)
         Protection.cancel(previous)
+        monitoringIssue = false
         remaining = 0
         panel = nil
     }
@@ -95,8 +104,8 @@ final class TimerModel: ObservableObject {
         case configuration, monitor
         var errorDescription: String? {
             switch self {
-            case .configuration: return "请先授权屏幕使用时间，并确认限时范围。"
-            case .monitor: return "系统未能开启计时限制，请检查屏幕使用时间权限后重试。"
+            case .configuration: return localized("请先授权屏幕使用时间，并确认限时范围。")
+            case .monitor: return localized("系统未能开启计时限制，请检查屏幕使用时间权限后重试。")
             }
         }
     }

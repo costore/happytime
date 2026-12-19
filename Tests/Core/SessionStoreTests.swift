@@ -54,6 +54,28 @@ final class SessionStoreTests: XCTestCase {
         XCTAssertEqual(try file.read().session, current)
     }
 
+    func testNewMonitorProcessReappliesALatchedLockUntilParentEndsIt() throws {
+        let app = SessionStore<String>(directory: root)
+        let grant = try XCTUnwrap(PlaySession(minutes: 30, now: start))
+        try app.update { $0 = SessionRecord(session: grant, selection: "game") }
+        try app.refresh(at: grant.deadline, from: grant.id) { _ in }
+
+        // A later callback may need to restore settings, even if the clock
+        // now reads earlier than the original deadline.
+        let restarted = SessionStore<String>(directory: root)
+        var applied: [String] = []
+        try restarted.refresh(at: start, from: grant.id) { state in
+            XCTAssertEqual(state.session?.isLocked, true)
+            XCTAssertEqual(state.session?.remaining(at: self.start), 0)
+            if let selection = state.selection { applied.append(selection) }
+        }
+        XCTAssertEqual(applied, ["game"])
+        try app.update { $0.session = nil }
+        try restarted.refresh(at: grant.deadline.addingTimeInterval(86400), from: grant.id) { _ in
+            XCTFail("A repeated check cannot restore a limit that a parent ended")
+        }
+    }
+
     func testForegroundRestoresTimedAppsAndAnUnlockedDeviceHasNoRule() throws {
         let file = SessionStore<String>(directory: root)
         let current = try XCTUnwrap(PlaySession(minutes: 1, now: start))

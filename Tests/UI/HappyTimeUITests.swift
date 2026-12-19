@@ -15,6 +15,29 @@ final class HappyTimeUITests: XCTestCase {
         for digit in code { tap("digit.\(digit)") }
     }
 
+    private func toggleRemovalProtection(to enabled: Bool,
+                                         file: StaticString = #filePath, line: UInt = #line) {
+        let control = app.switches["preventRemoval"]
+        XCTAssertTrue(control.waitForExistence(timeout: 5), file: file, line: line)
+        XCTAssertEqual(control.value as? String, enabled ? "0" : "1", file: file, line: line)
+        XCTAssertTrue(control.isHittable, file: file, line: line)
+        // SwiftUI exposes the labeled row and the underlying switch. The
+        // center tap can land on the draggable thumb's edge. Slide it instead.
+        let row = control.frame
+        let track = app.switches.allElementsBoundByIndex.map(\.frame)
+            .filter { $0.intersects(row) }
+            .min { $0.width < $1.width } ?? row
+        let right = control.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5))
+        let edge = track.maxX - row.maxX
+        let off = right.withOffset(CGVector(dx: edge - 1.5 * track.height, dy: 0))
+        let on = right.withOffset(CGVector(dx: edge - 0.5 * track.height, dy: 0))
+        (enabled ? off : on).press(forDuration: 0.2, thenDragTo: enabled ? on : off)
+        let changed = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", enabled ? "1" : "0"), object: control
+        )
+        XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 5), .completed, file: file, line: line)
+    }
+
     private func expect(_ title: String, timeout: TimeInterval = 10,
                         file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: timeout),
@@ -28,10 +51,42 @@ final class HappyTimeUITests: XCTestCase {
         add(shot)
     }
 
+    private func launch(in language: String) {
+        if app.state != .notRunning { app.terminate() }
+        app.launchArguments = ["-AppleLanguages", "(\(language))",
+                               "-AppleLocale", language == "en" ? "en_US" : "zh_CN"]
+        app.launch()
+    }
+
+    private func checkEnglishSetup() {
+        // Chinese is the first-run language even on an English iPhone.
+        launch(in: "en")
+        expect("快乐时光")
+        tap("language")
+        expect("Happy Time")
+        expect("Playtime")
+        XCTAssertEqual(app.buttons["start"].label, "Start Timer")
+        XCTAssertEqual(app.buttons["settings"].label, "Parent Settings")
+        XCTAssertTrue(app.buttons["timedApps"].label.contains("Whole Device"))
+        snapshot("EnglishHome")
+        tap("custom")
+        expect("Custom Time")
+        expect("Choose 1 to 720 minutes")
+        snapshot("EnglishDuration")
+        tap("cancel")
+        tap("start")
+        expect("Set a Parent PIN")
+        snapshot("EnglishPIN")
+        tap("cancel")
+        launch(in: "zh-Hans")
+        expect("Happy Time")
+        tap("language")
+        expect("快乐时光")
+    }
+
     func testFamilyFlow() throws {
         continueAfterFailure = false
-        app.launch()
-        expect("快乐时光")
+        checkEnglishSetup()
         expect("允许使用时间")
         XCTAssertTrue(app.buttons["timedApps"].exists)
         snapshot("Home")
@@ -44,10 +99,12 @@ final class HappyTimeUITests: XCTestCase {
         let field = app.textFields["custom.input"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
-        // Direct key taps avoid XCUITest switching input sources during the
-        // sheet animation when the simulator also has a hardware keyboard.
+        // After reboot the simulator can expose an off-screen numeric keypad
+        // while using the hardware keyboard. Only tap visible software keys.
         let keyboard = app.keyboards.firstMatch
-        if keyboard.waitForExistence(timeout: 4), keyboard.keys["7"].exists {
+        let seven = keyboard.keys["7"]
+        if keyboard.waitForExistence(timeout: 4), seven.exists, seven.isHittable,
+           app.windows.firstMatch.frame.contains(seven.frame) {
             for digit in ["7", "2", "1"] { keyboard.keys[digit].tap() }
         } else {
             field.typeText("721")
@@ -77,11 +134,7 @@ final class HappyTimeUITests: XCTestCase {
         expect("计时 1 分钟")
         XCTAssertTrue(app.buttons["整机计时"].isSelected)
         XCTAssertTrue(app.buttons["saveApps"].isEnabled)
-        let deletionSwitch = app.switches["preventRemoval"]
-        XCTAssertTrue(deletionSwitch.exists)
-        XCTAssertEqual(deletionSwitch.value as? String, "0")
-        deletionSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
-        XCTAssertEqual(deletionSwitch.value as? String, "1")
+        XCTAssertEqual(app.switches["preventRemoval"].value as? String, "1")
         snapshot("WholeSetup")
         tap("saveApps")
         expect("剩余时间")
@@ -103,6 +156,18 @@ final class HappyTimeUITests: XCTestCase {
         expect("剩余时间")
         expect("今日快乐额度已用完。", timeout: 70)
         snapshot("WholeLocked")
+        tap("language")
+        expect("Time’s up for today!")
+        expect("Hand back the phone and we’ll put in a good word for tomorrow.")
+        XCTAssertEqual(app.buttons["summon"].label, "Ask a Parent")
+        snapshot("EnglishLocked")
+        tap("viewApps")
+        expect("App Preview")
+        tap("try.maps")
+        expect("Maps is locked. Ask a parent to unlock it.")
+        tap("cancel")
+        tap("language")
+        expect("今日快乐额度已用完。")
         tap("viewApps")
         expect("防卸载已开启（模拟）")
         tap("try.maps")
@@ -121,9 +186,7 @@ final class HappyTimeUITests: XCTestCase {
         expect("家长管理")
         tap("editApps")
         expect("限时范围")
-        XCTAssertEqual(deletionSwitch.value as? String, "1")
-        deletionSwitch.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
-        XCTAssertEqual(deletionSwitch.value as? String, "0")
+        toggleRemovalProtection(to: false)
         tap("指定应用")
         XCTAssertFalse(app.buttons["saveApps"].isEnabled)
         tap("choose.wechat")
@@ -184,6 +247,8 @@ final class HappyTimeUITests: XCTestCase {
         tap("editApps")
         XCTAssertTrue(app.buttons["choose.wechat"].isSelected)
         XCTAssertTrue(app.buttons["choose.douyin"].isSelected)
+        XCTAssertEqual(app.switches["preventRemoval"].value as? String, "0")
+        toggleRemovalProtection(to: true)
         tap("choose.wechat")
         tap("choose.maps")
         tap("saveApps")
@@ -227,6 +292,57 @@ final class HappyTimeUITests: XCTestCase {
         XCUIDevice.shared.press(.home)
         app.activate()
         expect("剩余时间")
-        XCTAssertFalse(app.buttons["unlock"].exists, "Do not leave an approved parent panel open")
+        XCTAssertTrue(app.buttons["unlock"].waitForNonExistence(timeout: 4),
+                      "Do not leave an approved parent panel open")
+        XCTAssertTrue(app.buttons["manage"].isHittable)
+        checkEnglishManagement()
+    }
+
+    // Use the same active grant and the newly changed PIN across a language change.
+    private func checkEnglishManagement() {
+        let deadline = app.staticTexts.matching(NSPredicate(
+            format: "label MATCHES %@", "(次日 )?[0-9]{2}:[0-9]{2}:[0-9]{2} 结束"
+        )).firstMatch.label
+        let time = deadline.split(separator: " ").dropLast().last
+        XCTAssertNotNil(time)
+        tap("language")
+        expect("Time Left")
+        XCTAssertTrue(app.buttons["viewApps"].label.contains("2 selected"))
+        let end = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "Ends (tomorrow )?at [0-9]{2}:[0-9]{2}:[0-9]{2}"))
+        XCTAssertEqual(end.firstMatch.label.split(separator: " ").last, time,
+                       "Changing language must preserve the deadline")
+        snapshot("EnglishCounting")
+        tap("viewApps")
+        expect("App Preview")
+        tap("try.wechat")
+        expect("WeChat has no time limit.")
+        tap("try.maps")
+        expect("Maps shares the timer with the other selected apps.")
+        snapshot("EnglishApps")
+        tap("cancel")
+        tap("manage")
+        expect("Enter Parent PIN")
+        enter("135790")
+        expect("Incorrect PIN. Try again.")
+        enter("013579")
+        expect("Parent Controls")
+        snapshot("EnglishManage")
+        tap("editApps")
+        expect("Time Limits")
+        XCTAssertTrue(app.buttons["Selected Apps"].isSelected)
+        snapshot("EnglishSelected")
+        tap("Whole Device")
+        snapshot("EnglishWhole")
+        tap("cancel")
+        tap("unlock")
+        expect("Playtime")
+        tap("settings")
+        enter("013579")
+        expect("Parent Settings")
+        XCTAssertTrue(app.buttons["changePIN"].label.contains("Change Parent PIN"))
+        snapshot("EnglishSettings")
+        tap("cancel")
+        tap("language")
+        expect("快乐时光")
     }
 }

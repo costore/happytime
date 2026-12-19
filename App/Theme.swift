@@ -1,14 +1,18 @@
 import SwiftUI
 
 enum Palette {
-    static let ink = Color(red: 0.095, green: 0.18, blue: 0.305)
+    static let ink = Color(uiColor: BrandColors.ink)
     static let secondary = Color(red: 0.34, green: 0.42, blue: 0.54)
     static let softBlue = Color(red: 0.943, green: 0.966, blue: 0.99)
     static let line = Color(red: 0.87, green: 0.907, blue: 0.952)
-    static let yellow = Color(red: 1, green: 0.845, blue: 0.284)
+    static let yellow = Color(uiColor: BrandColors.sun)
     static let red = Color(red: 0.76, green: 0.18, blue: 0.17)
     static let day = [Color(red: 0.48, green: 0.81, blue: 1), Color(red: 0.86, green: 0.95, blue: 1)]
-    static let evening = [Color(red: 0.66, green: 0.66, blue: 0.99), Color(red: 0.91, green: 0.9, blue: 1)]
+    static let restingSky = [Color(red: 0.66, green: 0.87, blue: 1),
+                             Color(red: 0.81, green: 0.87, blue: 1),
+                             Color(red: 0.98, green: 0.89, blue: 0.98)]
+    static let lilac = Color(red: 0.37, green: 0.33, blue: 0.75)
+    static let paleLilac = Color(red: 0.92, green: 0.92, blue: 1)
 }
 
 struct ResponsivePress: ButtonStyle {
@@ -21,8 +25,10 @@ struct ResponsivePress: ButtonStyle {
 }
 
 struct PrimaryButton: View {
+    enum Style { case navy, sunny }
     let title: String
     var icon: String?
+    var style: Style = .navy
     var disabled = false
     let action: () -> Void
 
@@ -32,11 +38,15 @@ struct PrimaryButton: View {
                 if let icon { Image(systemName: icon).font(.system(size: 17, weight: .bold)) }
                 Text(title).font(.system(.title3, design: .rounded, weight: .bold))
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(style == .sunny ? Palette.ink : .white)
             .padding(.horizontal, 12)
             .frame(maxWidth: .infinity, minHeight: 62)
-            .background(Palette.ink, in: Capsule())
-            .shadow(color: Palette.ink.opacity(0.17), radius: 9, y: 5)
+            .background {
+                Capsule()
+                    .fill(style == .sunny ? Palette.yellow : Palette.ink)
+                    .shadow(color: style == .sunny ? .orange.opacity(0.21) : Palette.ink.opacity(0.17),
+                            radius: 9, y: 5)
+            }
             .contentShape(Capsule())
         }
         .disabled(disabled)
@@ -120,6 +130,11 @@ struct SkyScene: View {
             let h = proxy.size.height
             let size = min(w * 0.61, h * 0.99)
             ZStack {
+                if mood == .asleep {
+                    RadialGradient(colors: [Color(red: 1, green: 0.97, blue: 0.84), .white.opacity(0.66), .clear],
+                                   center: UnitPoint(x: 0.5, y: 0.58),
+                                   startRadius: size * 0.27, endRadius: size * 0.58)
+                }
                 Puff().opacity(0.77).scaleEffect(0.88).position(x: w * 0.08, y: h * 0.4)
                 Puff().opacity(0.64).scaleEffect(0.66).position(x: w * 0.9, y: h * 0.26)
                 Puff().opacity(0.63).scaleEffect(0.95).position(x: w * 0.8, y: h * 0.72)
@@ -130,7 +145,7 @@ struct SkyScene: View {
                 if mood == .asleep {
                     Image(systemName: "zzz")
                         .font(.system(size: 24, weight: .heavy, design: .rounded))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Palette.lilac)
                         .rotationEffect(.degrees(12))
                         .position(x: w * 0.74, y: h * 0.13)
                 }
@@ -167,6 +182,6 @@ struct SkyScene: View {
     private func jewel(size: CGFloat) -> some View {
         Image(systemName: "sparkle")
             .font(.system(size: size, weight: .semibold))
-            .foregroundStyle(mood == .asleep ? Palette.yellow : .white)
+            .foregroundStyle(mood == .asleep ? Color(red: 1, green: 0.71, blue: 0.12) : .white)
     }
 }

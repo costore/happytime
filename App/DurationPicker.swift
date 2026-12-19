@@ -98,7 +98,7 @@ struct CustomDuration: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            PanelHeader(title: "自定义时间") { dismiss() }
+            PanelHeader(title: localized("自定义时间")) { dismiss() }
             ScrollView {
                 VStack(spacing: 18) {
                     HStack(alignment: .lastTextBaseline) {
@@ -132,7 +132,7 @@ struct CustomDuration: View {
                             .accessibilityIdentifier("quick.\(value)")
                         }
                     }
-                    PrimaryButton(title: "确定", disabled: valid == nil) {
+                    PrimaryButton(title: localized("确定"), disabled: valid == nil) {
                         if let valid {
                             choose(valid)
                             dismiss()
