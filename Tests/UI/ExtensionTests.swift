@@ -108,7 +108,7 @@ final class ExtensionTests: XCTestCase {
 
     func testAnExpiredShieldAlwaysUsesTheParentPrompt() throws {
         let store = try FamilyStore(directory: AppGroup.directory())
-        try store.update { $0.session = PlaySession(minutes: 1, now: .now.addingTimeInterval(-65)) }
+        try store.update { $0.session = PlaySession(minutes: 10, now: .now.addingTimeInterval(-605)) }
         defer { _ = try? store.update { $0.session = nil } }
         let shield = ShieldAppearance().configuration(shielding: Application(bundleIdentifier: "com.example.timed"))
         XCTAssertEqual(shield.title?.text, "今日快乐额度已用完。")
@@ -179,10 +179,15 @@ final class ExtensionTests: XCTestCase {
     }
 
     func testPreviousSampleSelectionCanBeReadAfterUpgrade() throws {
-        let saved = Data(#"{"selection":{"samples":["drawing","books"]}}"#.utf8)
-        var old = try JSONDecoder().decode(FamilyRecord.self, from: saved)
         let now = Date()
-        old.session = try XCTUnwrap(PlaySession(minutes: 5, now: now))
+        let deadline = now.addingTimeInterval(300)
+        let saved = """
+        {"selection":{"samples":["drawing","books"]},
+         "session":{"id":"\(UUID())","minutes":5,"deadline":\(deadline.timeIntervalSinceReferenceDate),"isLocked":false}}
+        """
+        var old = try JSONDecoder().decode(FamilyRecord.self, from: Data(saved.utf8))
+        XCTAssertEqual(old.session?.deadline, deadline)
+        XCTAssertEqual(old.session?.minutes, 5)
         XCTAssertEqual(old.selection?.samples, [.drawing, .books])
         XCTAssertEqual(old.selection?.scope, .selected)
         XCTAssertEqual(old.selection?.preventRemoval, false)
@@ -238,7 +243,7 @@ final class ExtensionTests: XCTestCase {
     }
 
     func testSystemScheduleIsOneShotAndIncludesNow() throws {
-        for minutes in [1, 15, 30, 90, 120, 720] {
+        for minutes in [10, 15, 30, 90, 120, 720] {
             let now = Date()
             let session = try XCTUnwrap(PlaySession(minutes: minutes, now: now))
             let schedule = Protection.schedule(for: session)

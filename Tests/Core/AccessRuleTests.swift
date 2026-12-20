@@ -35,9 +35,9 @@ final class AccessRuleTests: XCTestCase {
     }
 
     func testRestartRemovesPreviousShieldsAndUsesTheNewDeadline() throws {
-        let next = try XCTUnwrap(PlaySession(minutes: 1, now: start.addingTimeInterval(1810)))
-        XCTAssertEqual(blocked(next, after: 1869, selecting: ["抖音"]), [])
-        XCTAssertEqual(blocked(next, after: 1870, selecting: ["抖音"]), ["抖音"])
+        let next = try XCTUnwrap(PlaySession(minutes: 10, now: start.addingTimeInterval(1810)))
+        XCTAssertEqual(blocked(next, after: 2409, selecting: ["抖音"]), [])
+        XCTAssertEqual(blocked(next, after: 2410, selecting: ["抖音"]), ["抖音"])
     }
 
     func testWholeDeviceOnlyRestrictsAtDeadlineAndNeverRequiresPickingApps() throws {
@@ -77,9 +77,9 @@ final class AccessRuleTests: XCTestCase {
     }
 
     func testMissingOrEmptySelectionCannotBecomeWholeDeviceByAccident() throws {
-        let session = try XCTUnwrap(PlaySession(minutes: 1, now: start))
+        let session = try XCTUnwrap(PlaySession(minutes: 10, now: start))
         for scope in [nil, LimitScope.selected] {
-            let rule = AccessRule(scope: scope, session: session, at: start.addingTimeInterval(60))
+            let rule = AccessRule(scope: scope, session: session, at: session.deadline)
             XCTAssertFalse(rule.shieldAllCategories)
             XCTAssertTrue(rule.shieldedApps([], among: pair).isEmpty)
         }

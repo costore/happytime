@@ -34,9 +34,12 @@
 		000000000000000000000051 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001E /* AppGroup.swift */; };
 		000000000000000000000052 /* AccessRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000017 /* AccessRule.swift */; };
 		000000000000000000000054 /* TimerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000053 /* TimerModel.swift */; };
+		0000000000000000000000C3 /* FiveMinuteReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C2 /* FiveMinuteReminder.swift */; };
 		000000000000000000000056 /* PINStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000055 /* PINStore.swift */; };
 		000000000000000000000058 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000057 /* Theme.swift */; };
+		0000000000000000000000C1 /* SkyScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C0 /* SkyScene.swift */; };
 		00000000000000000000005A /* HomeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000059 /* HomeScreen.swift */; };
+		0000000000000000000001C2 /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000001C1 /* AppInfo.swift */; };
 		00000000000000000000005C /* ParentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000005B /* ParentView.swift */; };
 		00000000000000000000005E /* PINPad.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000005D /* PINPad.swift */; };
 		000000000000000000000060 /* DurationPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000005F /* DurationPicker.swift */; };
@@ -59,6 +62,8 @@
 		000000000000000000000086 /* AccessRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000017 /* AccessRule.swift */; };
 		000000000000000000000089 /* Sleepy.png in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000034 /* Sleepy.png */; };
 		00000000000000000000008F /* RecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000008E /* RecoveryTests.swift */; };
+		0000000000000000000000C6 /* ReminderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C5 /* ReminderTests.swift */; };
+		0000000000000000000000C4 /* FiveMinuteReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C2 /* FiveMinuteReminder.swift */; };
 		000000000000000000000090 /* ActivityMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000012 /* ActivityMonitor.swift */; };
 		000000000000000000000092 /* Monitoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000091 /* Monitoring.swift */; };
 		000000000000000000000093 /* Monitoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000091 /* Monitoring.swift */; };
@@ -137,7 +142,7 @@
 		000000000000000000000028 /* ShieldAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldAppearance.swift; sourceTree = "<group>"; };
 		00000000000000000000002A /* Copy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Copy.swift; sourceTree = "<group>"; };
 		0000000000000000000000BC /* BrandColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandColors.swift; sourceTree = "<group>"; };
-		000000000000000000000034 /* Sleepy.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Sleepy.png; sourceTree = "<group>"; };
+		000000000000000000000034 /* Sleepy.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = App/Assets.xcassets/Sleepy.imageset/Sleepy.png; sourceTree = SOURCE_ROOT; };
 		000000000000000000000038 /* TimeAction.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TimeAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		00000000000000000000003C /* ShieldAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldAction.swift; sourceTree = "<group>"; };
 		000000000000000000000043 /* App.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = App.plist; sourceTree = "<group>"; };
@@ -145,9 +150,12 @@
 		000000000000000000000049 /* HappyTimeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HappyTimeApp.swift; sourceTree = "<group>"; };
 		00000000000000000000004C /* ParentPIN.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentPIN.swift; sourceTree = "<group>"; };
 		000000000000000000000053 /* TimerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerModel.swift; sourceTree = "<group>"; };
+		0000000000000000000000C2 /* FiveMinuteReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiveMinuteReminder.swift; sourceTree = "<group>"; };
 		000000000000000000000055 /* PINStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PINStore.swift; sourceTree = "<group>"; };
 		000000000000000000000057 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		0000000000000000000000C0 /* SkyScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkyScene.swift; sourceTree = "<group>"; };
 		000000000000000000000059 /* HomeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeScreen.swift; sourceTree = "<group>"; };
+		0000000000000000000001C1 /* AppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfo.swift; sourceTree = "<group>"; };
 		00000000000000000000005B /* ParentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParentView.swift; sourceTree = "<group>"; };
 		00000000000000000000005D /* PINPad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PINPad.swift; sourceTree = "<group>"; };
 		00000000000000000000005F /* DurationPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DurationPicker.swift; sourceTree = "<group>"; };
@@ -158,6 +166,7 @@
 		00000000000000000000007B /* HappyTimeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HappyTimeUITests.swift; sourceTree = "<group>"; };
 		00000000000000000000007D /* ExtensionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionTests.swift; sourceTree = "<group>"; };
 		00000000000000000000008E /* RecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryTests.swift; sourceTree = "<group>"; };
+		0000000000000000000000C5 /* ReminderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderTests.swift; sourceTree = "<group>"; };
 		000000000000000000000091 /* Monitoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Monitoring.swift; sourceTree = "<group>"; };
 		0000000000000000000000A2 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		0000000000000000000000A3 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -296,9 +305,12 @@
 			children = (
 				000000000000000000000049 /* HappyTimeApp.swift */,
 				000000000000000000000053 /* TimerModel.swift */,
+				0000000000000000000000C2 /* FiveMinuteReminder.swift */,
 				000000000000000000000055 /* PINStore.swift */,
 				000000000000000000000057 /* Theme.swift */,
+				0000000000000000000000C0 /* SkyScene.swift */,
 				000000000000000000000059 /* HomeScreen.swift */,
+				0000000000000000000001C1 /* AppInfo.swift */,
 				00000000000000000000005B /* ParentView.swift */,
 				00000000000000000000005D /* PINPad.swift */,
 				00000000000000000000005F /* DurationPicker.swift */,
@@ -323,6 +335,7 @@
 				00000000000000000000007B /* HappyTimeUITests.swift */,
 				00000000000000000000007D /* ExtensionTests.swift */,
 				00000000000000000000008E /* RecoveryTests.swift */,
+				0000000000000000000000C5 /* ReminderTests.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -606,9 +619,12 @@
 				000000000000000000000051 /* AppGroup.swift in Sources */,
 				000000000000000000000052 /* AccessRule.swift in Sources */,
 				000000000000000000000054 /* TimerModel.swift in Sources */,
+				0000000000000000000000C3 /* FiveMinuteReminder.swift in Sources */,
 				000000000000000000000056 /* PINStore.swift in Sources */,
 				000000000000000000000058 /* Theme.swift in Sources */,
+				0000000000000000000000C1 /* SkyScene.swift in Sources */,
 				00000000000000000000005A /* HomeScreen.swift in Sources */,
+				0000000000000000000001C2 /* AppInfo.swift in Sources */,
 				00000000000000000000005C /* ParentView.swift in Sources */,
 				00000000000000000000005E /* PINPad.swift in Sources */,
 				000000000000000000000060 /* DurationPicker.swift in Sources */,
@@ -633,6 +649,8 @@
 				000000000000000000000085 /* SessionStore.swift in Sources */,
 				000000000000000000000086 /* AccessRule.swift in Sources */,
 				00000000000000000000008F /* RecoveryTests.swift in Sources */,
+				0000000000000000000000C6 /* ReminderTests.swift in Sources */,
+				0000000000000000000000C4 /* FiveMinuteReminder.swift in Sources */,
 				000000000000000000000090 /* ActivityMonitor.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -719,7 +737,7 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -747,7 +765,7 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_TESTABILITY = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -877,7 +895,7 @@
 				DEVELOPMENT_TEAM = 6F773KVZUD;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/App.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "快乐时光";
+				INFOPLIST_KEY_CFBundleDisplayName = "再玩亿分钟";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -899,7 +917,7 @@
 				DEVELOPMENT_TEAM = 6F773KVZUD;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/App.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "快乐时光";
+				INFOPLIST_KEY_CFBundleDisplayName = "再玩亿分钟";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

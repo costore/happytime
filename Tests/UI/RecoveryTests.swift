@@ -23,7 +23,7 @@ final class RecoveryTests: XCTestCase {
     }
 
     func testRecoverySpansTheFullDayAndStartsAtTheOriginalDeadline() throws {
-        for minutes in [1, 30, 720] {
+        for minutes in [10, 30, 720] {
             let now = Date()
             let session = try XCTUnwrap(PlaySession(minutes: minutes, now: now))
             let center = TestCenter()
@@ -82,7 +82,7 @@ final class RecoveryTests: XCTestCase {
     }
 
     func testRepairKeepsWorkingMonitorsWhenOneFailsAndNeverRenewsExpiredGrants() throws {
-        let session = try XCTUnwrap(PlaySession(minutes: 1, now: .now))
+        let session = try XCTUnwrap(PlaySession(minutes: 10, now: .now))
         let center = TestCenter()
         center.failing = Protection.name(session)
         XCTAssertFalse(Protection.repair(session, at: .now, center: center))
@@ -101,7 +101,7 @@ final class RecoveryTests: XCTestCase {
     func testCallbacksBeforeDeadlineOrFromAPreviousRoundAreIgnored() throws {
         let store = try FamilyStore(directory: AppGroup.directory())
         let current = try XCTUnwrap(PlaySession(minutes: 30, now: .now))
-        let older = try XCTUnwrap(PlaySession(minutes: 1, now: .now.addingTimeInterval(-120)))
+        let older = try XCTUnwrap(PlaySession(minutes: 10, now: .now.addingTimeInterval(-720)))
         try store.update { $0 = FamilyRecord(session: current, selection: TimedApps()) }
         defer { _ = try? store.update { $0 = FamilyRecord() } }
 

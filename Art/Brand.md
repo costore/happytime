@@ -1,4 +1,4 @@
-# 快乐时光 · Happy Time
+# 再玩亿分钟 · One More Minute
 
 应用图标把计时中的眨眼太阳和秒表合在一起。蓝色背景铺满画布，四角交给 iOS 裁切。简体中文与英文共用同一个图标。
 
@@ -6,6 +6,23 @@
 - [原始图像](SunTimer-Master.png)由内置 image_gen 工具生成，保留 1254 × 1254 的源文件。
 - [原版太阳](HappyTime-Original.png)和应用内眨眼太阳的倒计时截图用作参考。
 
-## 生成提示词
+## 图标生成提示词
 
 Create one original 1024×1024 iOS app icon, a finished logo for Happy Time, a family playtime timer. Reference 1 gives the sunny yellow, orange and blue brand colors. Reference 2 gives the little sun's distinctive friendly wink, cheeks, and smile. Reimagine that winking sun as a single iconic sunshine stopwatch. The golden sun itself is the round timer face, surrounded by chunky, evenly spaced, softly rounded orange sunrays like clock marks. Replace the top ray with one instantly recognizable small rounded stopwatch crown. Give the dial a slim warm ivory rim. On the yellow face put one deep navy oval eye with a bright catchlight, the other a happy curved wink, two small coral cheeks, and a confident curved smile. Above the eyes near the top of the dial add a small clear time cue, two thick navy clock hands with round ends joined by a single pivot pointing to ten and two. Keep all marks very simple and bold, uncluttered and readable at 40 pixels. Delightfully tactile, beautifully crafted soft 3D molded enamel with restrained highlights and very soft contact shadows, professional polished Apple-style app art. Front-facing, centered, balanced, one unified symbol occupying about 82% of the square. Saturated clear sky-blue to richer azure blue background, opaque edge to edge, square corners. Absolutely no inset icon tile, no rounded background frame, no outer white margin, no lettering, no numbers, no sunglasses, no scenery, no extra objects, no mockup.
+
+## 应用内插画
+
+三张透明 PNG 用内置 image_gen 生成。主屏、倒计时和到时分别使用墨镜、眨眼和睡帽三种表情。限制扩展复用睡帽插画。图标和旧版矢量原稿保留，插画不包含文字。
+
+### [首页 · Sunny](../App/Assets.xcassets/Sunny.imageset/Sunny.png)
+
+Use case: stylized-concept. Asset: one isolated high-quality 3D character for the home screen of a family play timer iOS app. The first image is the app icon and master reference for the sun's simple geometry, stopwatch shape and warm glossy material. The second image is a UI screenshot ONLY as a reference for the cool smiling face wearing sunglasses.
+Create a new pose of the icon character, centered straight-on, big and round. Keep eight smooth rounded triangular orange rays and the little orange stopwatch crown on top, slim creamy ivory raised rim, gently convex luminous golden yellow face, and two little coral oval blush marks. Replace the clock hands and eyes with iconic glossy midnight blue sunglasses with chunky rounded frames, two deep blue lenses with a pair of subtle diagonal light-blue reflections, no visible eyes. Give it a joyful open smiling mouth with a bit of coral tongue like the screenshot. Face should be legible and centered and cute. Preserve the designer vinyl toy feel of the app icon, delicious tactile bevels, bright soft daylight from the upper left, subtle ambient occlusion, smooth clean studio render with beautiful highlights, crisp silhouette. Has a confident fun personality. No arms, legs, clock hands, numbers, text or additional objects. Only the single sun, all rays and crown entirely in frame, filling about 90 percent of the square canvas, narrow even margins. True transparent background, no blue tile, ground, scenery, clouds, stars, shadow on background, UI, lettering, outline or watermark.
+
+### [计时 · Wink](../App/Assets.xcassets/Wink.imageset/Wink.png)
+
+Use case: background-extraction. Asset: one isolated high-quality 3D character for the active countdown state of a family play timer iOS app. Image 1 is the edit target. Remove the flat blue background and cast shadow on blue from this app icon. Preserve the single winking sunshine stopwatch mascot exactly, including the rounded small golden crown, all eight chunky orange rays, creamy ivory rim, glossy convex bright golden face, two thick dark navy clock hands and circular pivot pointing ten and two up above the cute face, one dark navy oval eye with catchlight, one happy wink, two coral cheeks, and broad curved navy smile. Preserve the polished designer vinyl toy material and soft daylight highlights. Front view, centered in a square canvas with all points in frame and filling about 90 percent of the square. True transparent background. Just the toy. No other objects, clouds, text, digits, watermark, outline, border, floor, blue tile, or drop shadow.
+
+### [到时 · Sleepy](../App/Assets.xcassets/Sleepy.imageset/Sleepy.png)
+
+Use case: precise-object-edit. Asset: a transparent 3D mascot for the resting state in an iOS family timer. The first image is the target character. Preserve the designer vinyl toy shape, golden orange softly rounded sun rays, creamy thin circular ivory rim, round yellow face, two little coral oval blush marks, proportions and beautifully polished soft 3D materials, glossy softbox highlights. Change only the expression and hat to the sleepy mood of the second reference. Remove glasses. Eyes now two dark navy gentle downward dipping closed arcs, one tiny dark navy curved smile. Instead of a crown, put a floppy indigo-purple soft nightcap on top of its head with an ivory puffy rolled brim, one tiny raised yellow four-point star and two pale little dots. A single ivory pompom at the drooping tip on the right, above the face, just as in reference two. A peaceful, very cute sleepy face. Keep it straight on, front-facing. Just the toy, fully in frame, centered in square with narrow empty margins, filling 90 percent of the square. True transparent background, no other objects, letters, Zs, clock hands, clouds, floor, ground shadow, surrounds, watermark or text.

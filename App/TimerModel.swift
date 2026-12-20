@@ -16,12 +16,19 @@ final class TimerModel: ObservableObject {
     @Published private(set) var monitoringIssue = false
     @Published var minutes = 30
     @Published var panel: Panel?
+    let reminder = FiveMinuteReminder()
 
     private var store: FamilyStore {
         get throws { try FamilyStore(directory: AppGroup.directory()) }
     }
 
     var locked: Bool { record.session?.isLocked == true }
+
+    var remainingTime: String {
+        remaining >= 3600
+            ? String(format: "%d:%02d:%02d", remaining / 3600, remaining / 60 % 60, remaining % 60)
+            : String(format: "%02d:%02d", remaining / 60, remaining % 60)
+    }
 
     static var approved: Bool {
         #if targetEnvironment(simulator)
@@ -43,9 +50,14 @@ final class TimerModel: ObservableObject {
             let state = try store.refresh(at: now, apply: Protection.enforce)
             record = state
             remaining = state.session?.remaining(at: now) ?? 0
-            if let session = state.session { minutes = session.minutes }
+            if let session = state.session {
+                // A grant saved by an older version can be shorter than ten
+                // minutes. Only the duration proposed for the next round changes.
+                minutes = max(PlaySession.allowedMinutes.lowerBound, session.minutes)
+            }
             storageError = false
             restoreMonitoring()
+            reminder.update(for: state.session, at: now)
             if locked && panel == .viewApps { panel = nil }
             if AppGroup.takeRequest(), state.session != nil { panel = .manage }
         } catch {
@@ -59,9 +71,15 @@ final class TimerModel: ObservableObject {
 
     func tick() {
         guard let session = record.session, !session.isLocked, !storageError else { return }
-        let seconds = session.remaining(at: .now)
+        let now = Date()
+        let seconds = session.remaining(at: now)
         if seconds == 0 { restore() }
-        else if seconds != remaining { remaining = seconds }
+        else if seconds != remaining {
+            if remaining > PlaySession.reminderSeconds && seconds <= PlaySession.reminderSeconds {
+                reminder.presentIfDue(at: now)
+            }
+            remaining = seconds
+        }
     }
 
     func start(minutes: Int, selection: TimedApps) throws {
@@ -83,6 +101,7 @@ final class TimerModel: ObservableObject {
         self.minutes = minutes
         remaining = next.remaining(at: .now)
         panel = nil
+        reminder.update(for: next, askingIfNeeded: true)
     }
 
     func saveSelection(_ selection: TimedApps) throws {
@@ -95,6 +114,7 @@ final class TimerModel: ObservableObject {
         let previous = record.session
         record = try store.update({ $0.session = nil }, apply: Protection.enforce)
         Protection.cancel(previous)
+        reminder.update(for: nil)
         monitoringIssue = false
         remaining = 0
         panel = nil

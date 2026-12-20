@@ -17,19 +17,19 @@ final class SessionStoreTests: XCTestCase {
     func testExtensionAndAppSeeOneGrantAndOneSelection() throws {
         let app = SessionStore<String>(directory: root)
         let monitor = SessionStore<String>(directory: root)
-        let session = try XCTUnwrap(PlaySession(minutes: 1, now: start))
+        let session = try XCTUnwrap(PlaySession(minutes: 10, now: start))
         try app.update { $0 = SessionRecord(session: session, selection: "a") }
         let restored = try monitor.read()
         XCTAssertEqual(restored.session, session)
         XCTAssertEqual(restored.selection, "a")
         var newlyLocked = false
-        try monitor.refresh(at: start.addingTimeInterval(61), from: session.id) { record in
+        try monitor.refresh(at: session.deadline.addingTimeInterval(1), from: session.id) { record in
             newlyLocked = record.session?.isLocked == true && record.selection == "a"
         }
         XCTAssertTrue(newlyLocked)
         XCTAssertTrue(try app.read().session?.isLocked == true)
         try app.update { $0.session = nil }
-        try monitor.refresh(at: start.addingTimeInterval(120), from: session.id) { _ in
+        try monitor.refresh(at: session.deadline.addingTimeInterval(60), from: session.id) { _ in
             XCTFail("An old callback must not re-apply any shields after unlocking")
         }
         XCTAssertNil(try app.read().session)
@@ -78,7 +78,7 @@ final class SessionStoreTests: XCTestCase {
 
     func testForegroundRestoresTimedAppsAndAnUnlockedDeviceHasNoRule() throws {
         let file = SessionStore<String>(directory: root)
-        let current = try XCTUnwrap(PlaySession(minutes: 1, now: start))
+        let current = try XCTUnwrap(PlaySession(minutes: 10, now: start))
         try file.update { $0 = SessionRecord(session: current, selection: "piano") }
         var rules: [String] = []
         try file.refresh(at: start) { state in

@@ -8,7 +8,7 @@ final class ShieldAppearance: ShieldConfigurationDataSource {
         if #available(iOS 26.5, *) {
             detail = FamilyCopy.message
         } else {
-            detail = FamilyCopy.message + "\n" + localized("请打开「快乐时光」输入家长密码。")
+            detail = FamilyCopy.message + "\n" + localized("请打开「再玩亿分钟」输入家长密码。")
         }
         let icon = Bundle(for: Self.self).path(forResource: "Sleepy", ofType: "png").flatMap(UIImage.init(contentsOfFile:))
         return ShieldConfiguration(

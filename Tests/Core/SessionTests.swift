@@ -15,27 +15,57 @@ final class PlaySessionTests: XCTestCase {
     }
 
     func testRelaunchKeepsTheSameDeadlineAndExpiryRemainsLocked() throws {
-        let session = try XCTUnwrap(PlaySession(minutes: 1, now: start))
+        let session = try XCTUnwrap(PlaySession(minutes: 10, now: start))
         let saved = try JSONEncoder().encode(session)
         var restored = try JSONDecoder().decode(PlaySession.self, from: saved)
-        XCTAssertEqual(restored.remaining(at: start.addingTimeInterval(42)), 18)
-        XCTAssertFalse(restored.expireIfDue(at: start.addingTimeInterval(59)))
-        XCTAssertTrue(restored.expireIfDue(at: start.addingTimeInterval(60)))
-        XCTAssertFalse(restored.expireIfDue(at: start.addingTimeInterval(80)))
+        XCTAssertEqual(restored.remaining(at: start.addingTimeInterval(42)), 558)
+        XCTAssertFalse(restored.expireIfDue(at: start.addingTimeInterval(599)))
+        XCTAssertTrue(restored.expireIfDue(at: start.addingTimeInterval(600)))
+        XCTAssertFalse(restored.expireIfDue(at: start.addingTimeInterval(800)))
         XCTAssertEqual(restored.remaining(at: start), 0, "Rolling back the clock must not undo the lock")
         XCTAssertEqual(restored.remaining(at: start.addingTimeInterval(86400)), 0)
     }
 
     func testInvalidDurationsDoNotCreateSessions() {
+        XCTAssertEqual(PlaySession.allowedMinutes, 10...720)
+        XCTAssertTrue((PlaySession.presets + PlaySession.quickMinutes).allSatisfy(PlaySession.allowedMinutes.contains))
         XCTAssertNil(PlaySession(minutes: 0, now: start))
         XCTAssertNil(PlaySession(minutes: -1, now: start))
+        for minutes in 1...9 {
+            XCTAssertNil(PlaySession(minutes: minutes, now: start))
+        }
+        XCTAssertNotNil(PlaySession(minutes: 10, now: start))
         XCTAssertNil(PlaySession(minutes: 721, now: start))
         XCTAssertNotNil(PlaySession(minutes: 720, now: start))
     }
 
+    func testReminderStartsAtFiveMinutesAndNeverFiresAfterLock() throws {
+        for minutes in [10, 30, 720] {
+            var session = try XCTUnwrap(PlaySession(minutes: minutes, now: start))
+            XCTAssertEqual(session.reminderDate, session.deadline.addingTimeInterval(-300))
+            XCTAssertFalse(session.reminderIsDue(at: session.reminderDate.addingTimeInterval(-0.01)))
+            XCTAssertTrue(session.reminderIsDue(at: session.reminderDate))
+            XCTAssertTrue(session.reminderIsDue(at: session.deadline.addingTimeInterval(-0.01)))
+            XCTAssertFalse(session.reminderIsDue(at: session.deadline))
+            XCTAssertTrue(session.expireIfDue(at: session.deadline))
+            XCTAssertFalse(session.reminderIsDue(at: session.reminderDate))
+        }
+    }
+
+    func testPreviousShortGrantStillExpiresOnItsOriginalDeadline() throws {
+        let deadline = start.addingTimeInterval(60)
+        let saved = """
+        {"id":"\(UUID())","minutes":1,"deadline":\(deadline.timeIntervalSinceReferenceDate),"isLocked":false}
+        """
+        var session = try JSONDecoder().decode(PlaySession.self, from: Data(saved.utf8))
+        XCTAssertEqual(session.remaining(at: start), 60)
+        XCTAssertTrue(session.reminderIsDue(at: start))
+        XCTAssertTrue(session.expireIfDue(at: deadline))
+    }
+
     func testMonitorSpansMidnightAndCoversShortDurationsWithoutExtendingPlay() throws {
         let midnight = Date(timeIntervalSince1970: 86400)
-        for minutes in [1, 14, 15, 30, 60, 90, 120, 720] {
+        for minutes in [10, 14, 15, 30, 60, 90, 120, 720] {
             let begin = midnight.addingTimeInterval(-30.25)
             let session = try XCTUnwrap(PlaySession(minutes: minutes, now: begin))
             let window = session.monitorWindow
@@ -48,7 +78,7 @@ final class PlaySessionTests: XCTestCase {
     }
 
     func testOldMonitorCallbackCannotLockANewSession() throws {
-        let old = try XCTUnwrap(PlaySession(minutes: 1, now: start))
+        let old = try XCTUnwrap(PlaySession(minutes: 10, now: start))
         var current = try XCTUnwrap(PlaySession(minutes: 60, now: start))
         let later = start.addingTimeInterval(3600)
         XCTAssertFalse(current.expireIfDue(at: later, from: old.id))

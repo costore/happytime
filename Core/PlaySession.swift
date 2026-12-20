@@ -3,7 +3,9 @@ import Foundation
 /// One grant of wall-clock time. An expired grant stays locked until a parent acts.
 struct PlaySession: Codable, Equatable {
     static let presets = [30, 60, 90, 120]
-    static let allowedMinutes = 1...720
+    static let allowedMinutes = 10...720
+    static let quickMinutes = [10, 15, 20, 45]
+    static let reminderSeconds = 5 * 60
 
     let id: UUID
     let minutes: Int
@@ -20,6 +22,12 @@ struct PlaySession: Codable, Equatable {
     func remaining(at now: Date) -> Int {
         guard !isLocked else { return 0 }
         return min(minutes * 60, max(0, Int(ceil(deadline.timeIntervalSince(now)))))
+    }
+
+    var reminderDate: Date { deadline.addingTimeInterval(-TimeInterval(Self.reminderSeconds)) }
+
+    func reminderIsDue(at now: Date) -> Bool {
+        !isLocked && now >= reminderDate && now < deadline
     }
 
     /// DeviceActivity needs a 15-minute interval. Move the start into the past
